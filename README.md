@@ -75,10 +75,12 @@ pull request targeting `master`.
    your Jenkins instance does not already have them.
 2. Create a **Pipeline** job. Under **Pipeline**, select **Pipeline script from
    SCM**, choose **Git**, enter your repository URL, configure credentials if
-   it is private, set the branch to `*/master`, and use script path `Jenkinsfile`.
+   it is private, set the branch to `*/develop`, and use script path
+   `Jenkinsfile`. To try the schedule before merging, point the job at the
+   feature branch containing the updated Jenkinsfile.
 3. Click **Build Now** once so Jenkins loads the pipeline and registers the
-   polling trigger. The job checks for SCM changes at five-minute intervals
-   and builds when it detects a change. Open the build’s test results or
+   nightly trigger. Jenkins queues the job every day at 22:30 Berlin time.
+   Open the build’s test results or
    archived artifacts to inspect the reports.
 
 References: [pytest documentation](https://docs.pytest.org/en/stable/),
