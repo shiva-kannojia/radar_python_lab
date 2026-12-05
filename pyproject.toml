@@ -1,0 +1,16 @@
+[tool.pytest.ini_options]
+minversion = "8.4"
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "--strict-markers --strict-config"
+markers = [
+    "entry: quick checks",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["transport"]
+
+[tool.coverage.report]
+show_missing = true
+
