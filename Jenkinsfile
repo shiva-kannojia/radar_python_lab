@@ -8,8 +8,10 @@ pipeline {
         timeout(time: 10, unit: 'MINUTES')
     }
 
-    // Polling allows automatic runs without a public webhook endpoint.
-    triggers { pollSCM('H/5 * * * *') }
+    // Run the tests every evening at 22:30 Berlin time.
+    triggers {
+        cron('TZ=Europe/Berlin\n30 22 * * *')
+    }
 
     stages {
         stage('Checkout') {
